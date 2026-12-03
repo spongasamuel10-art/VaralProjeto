@@ -1,0 +1,27 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "dispositivos": {
+      "varal-01": {
+        "status": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === 'SUBSTITUIR_UID_ESP32'"
+        },
+        "eventos": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === 'SUBSTITUIR_UID_ESP32'"
+        },
+        "comando": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".validate": "newData.hasChildren(['id', 'acao', 'boot_id', 'criado_em', 'criado_em_cliente']) && newData.child('id').isString() && newData.child('id').val().matches(/^[a-f0-9-]{32,36}$/) && newData.child('acao').isString() && newData.child('acao').val().matches(/^(parar|recolher|estender|manual|automatico|limpar|limpar_historico)$/) && newData.child('boot_id').isString() && newData.child('criado_em').isNumber() && newData.child('criado_em').val() >= now - 10000 && newData.child('criado_em').val() <= now + 10000 && newData.child('criado_em_cliente').isNumber() && newData.child('criado_em_cliente').val() >= now - 10000 && newData.child('criado_em_cliente').val() <= now + 10000"
+        },
+        "resposta": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid === 'SUBSTITUIR_UID_ESP32'"
+        }
+      }
+    }
+  }
+}

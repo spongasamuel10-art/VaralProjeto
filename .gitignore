@@ -1,0 +1,14 @@
+# Credenciais, banco e artefatos de compilacao
+include/secrets.h
+servidor/.env
+servidor/storage/
+servidor/node_modules/
+servidor/credenciais/
+.pio/
+.vscode/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+# Nunca distribuir ou comitar credenciais reais
+.firebase/
+firebase-debug.log

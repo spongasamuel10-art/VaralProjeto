@@ -1,0 +1,15 @@
+{
+  "name": "varal-senai-r5i-local",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cadastro local e proxy autenticado da ESP32 — SENAI",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {}
+}
